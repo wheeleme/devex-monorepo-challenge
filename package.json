@@ -1,0 +1,21 @@
+{
+  "name": "devex-monorepo-challenge",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "web"
+  ],
+  "scripts": {
+    "build": "pnpm --filter ./... build",
+    "test": "pnpm --filter ./... test",
+    "lint": "pnpm --filter ./... lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "eslint": "^8.50.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
