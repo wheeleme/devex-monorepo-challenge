@@ -1,8 +1,1 @@
-node_modules/
-dist/
-.next/
-.env*
-*.log
-pnpm-lock.yaml
-.DS_Store
-coverage/
+node_modules

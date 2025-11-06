@@ -1,21 +1,27 @@
 {
-  "name": "devex-monorepo-challenge",
+  "name": "devex-optimization-challenge",
   "private": true,
+  "version": "1.0.0",
+  "description": "A Next.js application with intentional DevEx challenges for optimization assessment",
   "workspaces": [
-    "packages/*",
-    "web"
+    "apps/*",
+    "packages/*"
   ],
   "scripts": {
-    "build": "pnpm --filter ./... build",
-    "test": "pnpm --filter ./... test",
-    "lint": "pnpm --filter ./... lint"
+    "build": "cd apps/main-app && npm run build",
+    "dev": "cd apps/main-app && npm run dev", 
+    "test": "cd apps/main-app && npm run test",
+    "lint": "cd apps/main-app && npm run lint",
+    "clean": "rm -rf node_modules apps/main-app/node_modules apps/main-app/.next",
+    "setup": "./scripts/setup-local-env.sh"
   },
   "devDependencies": {
-    "typescript": "^5.2.2",
-    "eslint": "^8.50.0"
+    "turbo": "^1.10.12",
+    "@types/node": "^20.5.0",
+    "typescript": "^5.1.6"
   },
   "engines": {
     "node": ">=18.0.0",
-    "pnpm": ">=8.0.0"
+    "npm": ">=8.0.0"
   }
 }
