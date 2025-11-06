@@ -2,7 +2,7 @@
 
 ## Overview
 
-You're the new **Developer Experience Lead** for our engineering team. The current Next.js app works fine, but developers are experiencing productivity issues that are slowing down feature delivery.
+You're the new **Developer Experience Engineer** for our engineering team. The current Next.js app works fine, but developers are experiencing productivity issues that are slowing down feature delivery.
 
 ## The Situation
 
@@ -53,25 +53,25 @@ Focus on your thought process and prioritization - you don't need to implement e
 
 ## Your Task
 
-Spend **1-2 hours** analyzing this codebase and create a plan to improve developer experience.
+Spend an hour or so analyzing this codebase and create a plan to improve developer experience.
 
 ### What to Analyze
 
-1. **Build Performance** (20 min)
+1. **Build Performance**
    - How long does the build take?
    - What could be optimized?
    - Are there unnecessary dependencies?
 
-2. **Developer Experience** (20 min)  
+2. **Developer Experience**
    - How's the development server performance?
    - What tooling is missing that would help productivity?
    - How could the project structure be improved?
 
-3. **Test Strategy** (15 min)
+3. **Test Strategy**
    - How fast/reliable are the tests?
    - What would make testing better for developers?
 
-4. **Prioritization & Planning** (30 min)
+4. **Prioritization & Planning** 
    - Pick your **top 3 optimization opportunities**
    - For the #1 priority: detailed implementation plan
    - Business case: Why should leadership invest in these improvements?
@@ -97,36 +97,6 @@ Create a markdown document with:
 - 2-3 sentences selling this to engineering leadership
 - Business value of improved developer experience
 
-## Project Structure
-
-This is a simple Next.js monorepo with optimization opportunities:
-
-```
-├── apps/
-│   └── main-app/          # Next.js application  
-├── packages/
-│   └── shared/            # Shared utilities
-└── README.md             # This file
-```
-
-## Key Files to Review
-
-- `apps/main-app/next.config.js` - Build configuration
-- `apps/main-app/package.json` - Dependencies and scripts  
-- `apps/main-app/__tests__/` - Test setup
-- `turbo.json` - Monorepo task configuration
-
-## What You Might Notice
-
-The app has intentional optimization opportunities:
-- Build performance could be better (webpack vs. Turbo)
-- Heavy/duplicate dependencies (moment + date-fns, lodash inefficiency)
-- Missing development tooling (linting, formatting, etc.)
-- Components with performance issues (heavy rendering)
-- Test setup could be improved
-- TypeScript configuration could be optimized
-
-**Note**: The app works but is intentionally slow in several areas - your job is to identify and fix the performance bottlenecks!
 
 ## Questions?
 
