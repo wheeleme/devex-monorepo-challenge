@@ -71,32 +71,9 @@ Spend an hour or so analyzing this codebase and create a plan to improve develop
    - How fast/reliable are the tests?
    - What would make testing better for developers?
 
-4. **Prioritization & Planning** 
-   - Pick your **top 3 optimization opportunities**
-   - For the #1 priority: detailed implementation plan
-   - Business case: Why should leadership invest in these improvements?
-
 ### Deliverable
 
-Create a markdown document with:
-
-**Problem Analysis:**
-- What specific issues did you find?
-- What would frustrate developers daily?
-
-**Top 3 Priorities:**
-- Which problems to tackle first and why
-- Expected impact on developer velocity
-
-**Detailed Plan** (for #1 priority):
-- Technical approach
-- Implementation steps  
-- Success metrics (how to measure improvement)
-
-**Executive Pitch:**
-- 2-3 sentences selling this to engineering leadership
-- Business value of improved developer experience
-
+Prepare a markdown document or pr outlining changes you would make and why. 
 
 ## Questions?
 
