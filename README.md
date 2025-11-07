@@ -8,11 +8,11 @@ You're the new **Developer Experience Engineer** for our engineering team. The c
 
 Our Next.js application is functional but has optimization opportunities:
 
-- **🐌 Build Performance**: Builds are slower than they could be
-- **� Dependencies**: Some inefficient dependency choices
-- **🧪 Test Experience**: Tests work but could be faster/better organized  
-- **�️ Development Workflow**: Missing some modern developer tooling
-- **� Project Structure**: Could be better organized for team productivity
+- **Build Performance**: Builds are slower than they could be
+- **Dependencies**: Some inefficient dependency choices
+- **Test Experience**: Tests work but could be faster/better organized  
+- **Development Workflow**: Missing some modern developer tooling
+- **Project Structure**: Could be better organized for team productivity
 
 ## Your Mission
 
@@ -57,19 +57,7 @@ Spend an hour or so analyzing this codebase and create a plan to improve develop
 
 ### What to Analyze
 
-1. **Build Performance**
-   - How long does the build take?
-   - What could be optimized?
-   - Are there unnecessary dependencies?
-
-2. **Developer Experience**
-   - How's the development server performance?
-   - What tooling is missing that would help productivity?
-   - How could the project structure be improved?
-
-3. **Test Strategy**
-   - How fast/reliable are the tests?
-   - What would make testing better for developers?
+Build performance, dependencies, repo setup and layout, etc.
 
 ### Deliverable
 
