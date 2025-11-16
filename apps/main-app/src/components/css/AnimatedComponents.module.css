@@ -1,0 +1,54 @@
+.circle, .square, .bar {
+    will-change: transform, filter;
+}
+
+.circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: hsl(200, 70%, 50%);
+    animation:
+            spin 2.8s linear infinite,
+            hue 6s linear infinite;
+}
+
+.square {
+    width: 50px;
+    height: 50px;
+    background: #007bff;
+    animation: oscillateX 1.6s ease-in-out infinite;
+}
+
+.bar {
+    width: 50px; /* visual width comes from scaleX */
+    height: 50px;
+    background: #28a745;
+    transform-origin: left center;
+    animation: growX 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes hue {
+    from { filter: hue-rotate(0deg); }
+    to   { filter: hue-rotate(360deg); }
+}
+
+@keyframes oscillateX {
+    0%   { transform: translateX(-20px); }
+    50%  { transform: translateX(20px); }
+    100% { transform: translateX(-20px); }
+}
+
+@keyframes growX {
+    0%   { transform: scaleX(0.6); }
+    50%  { transform: scaleX(1); }
+    100% { transform: scaleX(0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .circle, .square, .bar { animation: none; }
+}
