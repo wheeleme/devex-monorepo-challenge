@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useMemo } from 'react'
+import ThreeJSVisualizationView from './views/ThreeJSVisualizationView'
 
 const ThreeJSVisualization: React.FC = () => {
   // Simulate a heavy component that could be optimized
@@ -11,38 +12,9 @@ const ThreeJSVisualization: React.FC = () => {
   }
   
   // This runs on every render - optimization opportunity!
-  const computedValue = heavyComputation()
-  
-  return (
-    <div style={{ 
-      padding: '20px', 
-      border: '1px solid #ddd', 
-      borderRadius: '8px',
-      background: 'linear-gradient(45deg, #f0f8ff, #e6f3ff)'
-    }}>
-      <h4>3D Visualization (Simulated)</h4>
-      <div style={{
-        width: '100%',
-        height: '150px',
-        backgroundColor: '#333',
-        borderRadius: '8px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: '#fff'
-      }}>
-        <div>
-          <div>🎯 3D Scene Placeholder</div>
-          <div style={{ fontSize: '12px', marginTop: '8px' }}>
-            Computed value: {computedValue.toFixed(2)}
-          </div>
-        </div>
-      </div>
-      <small style={{ color: '#666' }}>
-        Heavy computation runs on every render - could use useMemo!
-      </small>
-    </div>
-  )
+  const computedValue = useMemo(() => heavyComputation(), [])
+
+    return <ThreeJSVisualizationView computedValue={computedValue} />
 }
 
 export default ThreeJSVisualization

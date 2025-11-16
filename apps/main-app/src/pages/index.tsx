@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import Head from 'next/head'
 import dynamic from 'next/dynamic'
 import { NextPage } from 'next'
 import * as _ from 'lodash'
-import moment from 'moment'
 import { format } from 'date-fns'
 import axios from 'axios'
 
@@ -12,6 +11,38 @@ const HeavyChart = dynamic(() => import('@/components/HeavyChart'), {
   loading: () => <div style={{ padding: '20px' }}>Loading chart...</div>,
   ssr: false
 })
+
+export const LazyHeavyChart: React.FC<{ data: any }> = ({ data }) => {
+    const [visible, setVisible] = useState(false)
+    const wrapperRef = useRef<HTMLDivElement | null>(null)
+
+    useEffect(() => {
+        // Prefetch in idle time before visibility (optional)
+        if ('requestIdleCallback' in window) {
+            ;(window as any).requestIdleCallback(() => {
+                import('@/components/HeavyChart')
+            })
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setVisible(true)
+                    observer.disconnect()
+                }
+            },
+            { rootMargin: '200px' }
+        )
+        if (wrapperRef.current) observer.observe(wrapperRef.current)
+        return () => observer.disconnect()
+    }, [])
+
+    return (
+        <div ref={wrapperRef}>
+            {visible ? <HeavyChart data={data} /> : <div style={{ padding: '20px' }}>Chart will load when needed...</div>}
+        </div>
+    )
+}
 
 const ThreeJSVisualization = dynamic(() => import('@/components/ThreeJSVisualization'), {
   loading: () => <div style={{ padding: '20px' }}>Loading visualization...</div>,
@@ -43,7 +74,6 @@ const Home: NextPage = () => {
   // Inefficient data processing that could be optimized
   const processData = (rawData: any) => {
     // Multiple date library usage (inefficient)
-    const momentDate = moment().format('YYYY-MM-DD')
     const dateFnsDate = format(new Date(), 'yyyy-MM-dd')
     
     // Heavy lodash operations
@@ -59,7 +89,7 @@ const Home: NextPage = () => {
     // Unnecessary data transformations
     const processedUsers = rawData.users.map((user: any) => ({
       ...user,
-      formattedDate: moment(user.createdAt).format('MMMM Do YYYY'),
+      formattedDate: format(new Date(), 'yyyy-MM-dd'),
       dateFnsFormatted: format(new Date(user.createdAt), 'PPP'),
       processedAt: new Date().toISOString()
     }))
@@ -69,7 +99,7 @@ const Home: NextPage = () => {
       users: processedUsers,
       analytics: rawData.analytics,
       performance: rawData.performance,
-      dates: { momentDate, dateFnsDate }
+      dates: { dateFnsDate }
     }
   }
 
@@ -139,7 +169,7 @@ const Home: NextPage = () => {
         <div style={{ display: 'grid', gap: '20px', gridTemplateColumns: 'repeat(auto-fit, minmax(500px, 1fr))' }}>
           <div>
             <h2 style={{ marginBottom: '10px' }}>Performance Metrics</h2>
-            <HeavyChart data={data?.metrics} />
+            <LazyHeavyChart data={data?.metrics} />
           </div>
           
           <div>

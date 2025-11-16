@@ -16,6 +16,7 @@
     "setup": "./scripts/setup-local-env.sh"
   },
   "devDependencies": {
+    "@next/bundle-analyzer": "^16.0.3",
     "turbo": "^1.10.12",
     "@types/node": "^20.5.0",
     "typescript": "^5.1.6"
@@ -23,5 +24,10 @@
   "engines": {
     "node": ">=18.0.0",
     "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "next": "^16.0.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   }
 }
